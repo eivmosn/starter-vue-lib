@@ -13,17 +13,11 @@
   "bugs": {
     "url": "https://github.com/author/library/issues"
   },
-  "main": "lib/index.js",
-  "module": "es/index.mjs",
-  "style": "lib/index.css",
-  "typings": "lib/index.d.ts",
-  "files": [
-    "es",
-    "lib"
-  ],
+  "style": "./lib/index.css",
   "exports": {
     ".": {
-      "types": "./lib/index.d.ts",
+      "types": "./es/index.d.ts",
+      "style": "./lib/index.css",
       "import": "./es/index.mjs",
       "require": "./lib/index.js"
     },
@@ -34,28 +28,39 @@
     },
     "./package.json": "./package.json"
   },
+  "files": [
+    "es",
+    "lib"
+  ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "node ./scripts/build.mjs",
+    "build": "node ./scripts/index.mjs",
     "dev": "tsdown --watch",
     "play": "vite",
     "test": "vitest run",
     "typecheck": "vue-tsc --noEmit",
     "release": "bumpp",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "pnpm run build",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix"
   },
   "peerDependencies": {
-    "vue": "^3.0.0",
-    "naive-ui": "^2.44.1"
+    "naive-ui": "^2.44.1",
+    "vue": "^3.0.0"
+  },
+  "dependencies": {
+    "ansis": "^4.2.0"
   },
   "devDependencies": {
+    "@antfu/eslint-config": "^8.0.0",
     "@tsdown/css": "^0.21.7",
     "@types/node": "^25.5.0",
     "@vitejs/plugin-vue": "^6.0.5",
     "@vitest/browser-playwright": "^4.1.2",
     "bumpp": "^11.0.1",
+    "eslint": "^10.2.0",
     "lightningcss": "^1.32.0",
     "playwright": "^1.58.2",
     "tsdown": "^0.21.7",
@@ -65,8 +70,5 @@
     "vitest-browser-vue": "^2.1.0",
     "vue": "^3.5.31",
     "vue-tsc": "^3.2.6"
-  },
-  "dependencies": {
-    "ansis": "^4.2.0"
   }
 }
